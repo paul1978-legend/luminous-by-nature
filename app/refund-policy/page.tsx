@@ -18,7 +18,7 @@ export default function RefundPolicy() {
           </h2>
 
           <p>
-            You can cancel or reschedule a workshop booking up until 14 days before the session. Bookings are made and managed through ClassBento.
+            You can cancel or reschedule a workshop booking yourself up until 14 days before the session. Bookings are made and managed through ClassBento, so use the link in your booking confirmation.
           </p>
         </div>
 
@@ -28,7 +28,7 @@ export default function RefundPolicy() {
           </h2>
 
           <p>
-            If you need to change a booking and your session is less than 14 days away, please get in touch via our Contact page as early as you can.
+            If you need a hand changing a booking, get in touch via our Contact page and we can cancel or reschedule it for you.
           </p>
         </div>
 

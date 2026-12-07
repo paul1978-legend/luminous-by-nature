@@ -49,7 +49,11 @@ const faqs = [
   },
   {
     q: "Can I cancel or reschedule?",
-    a: "Yes, up until 14 days before the session. See our Refund Policy for details.",
+    a: "Yes. You can do it yourself through your ClassBento booking up until 14 days before the session. See our Refund Policy for details.",
+  },
+  {
+    q: "Is there an age limit?",
+    a: "Our workshops are for ages 13 and up. Ages 13 to 17 need to come with a paying parent or guardian. Full-day classes, workshop boxes and tutorial videos are 18 and over.",
   },
   {
     q: "Can't make a date?",
@@ -75,13 +79,13 @@ const quotes = [
 const online = [
   {
     title: "Heart Workshop Box",
-    text: "A recorded video class, with the chance to ask us questions, plus a kit posted to you. It has the glass, tools and materials to make a stained glass heart at home. Free shipping within Australia.",
+    text: "Learn copper foiling at home with a recorded video class and a kit posted to you, with everything you need to make your own stained glass heart. You can ask us questions along the way. Free shipping within Australia.",
     href: "https://classbento.com.au/w/m3n8",
     cta: "View on ClassBento",
   },
   {
     title: "Stemmed Flower Workshop Box",
-    text: "The same style of online class, with a kit posted to you, to make your own stained glass stemmed flowers at home.",
+    text: "The same easy online class, with a kit posted to you, to make your own pair of stained glass stemmed flowers at home. Beginners welcome.",
     href: "https://classbento.com.au/stained-glass-stemmed-flower-workshop",
     cta: "View on ClassBento",
   },
