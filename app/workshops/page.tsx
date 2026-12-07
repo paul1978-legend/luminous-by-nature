@@ -57,6 +57,21 @@ const faqs = [
   },
 ];
 
+const quotes = [
+  {
+    name: "Riley G.",
+    text: "This class was so amazing! The instructor was so kind and knowledgeable, and he took the time to explain every step well and taught us lots about his craft. We love our creations and can't wait to do this again someday soon.",
+  },
+  {
+    name: "Casey H.",
+    text: "Wonderful inspiring morning of learning & creating at the pressed glass flower workshop, followed by a delicious morning tea. Paul was a great teacher who showed great patience and knowledge. Highly recommend.",
+  },
+  {
+    name: "Audrey H.",
+    text: "I've done a number of workshops with Paul and enjoyed every one of them. I learned different skills at each, and am loving my new glass hobby. Paul is a patient teacher and workshops have a warm friendly vibe.",
+  },
+];
+
 const online = [
   {
     title: "Heart Workshop Box",
@@ -155,10 +170,14 @@ export default function Workshops() {
       </div>
 
       <h2 className="text-3xl font-serif mb-4">What Guests Say</h2>
-      <blockquote className="max-w-2xl mx-auto mb-10 text-gray-700 italic leading-relaxed">
-        &ldquo;I&apos;ve done a number of workshops with Paul and enjoyed every one of them. I learned different skills at each, and am loving my new glass hobby. Paul is a patient teacher and workshops have a warm friendly vibe.&rdquo;
-        <footer className="mt-2 not-italic text-sm">Audrey H., Google review</footer>
-      </blockquote>
+      <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto mb-10 text-left">
+        {quotes.map((q) => (
+          <blockquote key={q.name} className="bg-white rounded-xl p-6 shadow-sm text-gray-700 italic leading-relaxed">
+            &ldquo;{q.text}&rdquo;
+            <footer className="mt-3 not-italic text-sm">{q.name}, Google review</footer>
+          </blockquote>
+        ))}
+      </div>
       <div className="max-w-4xl mx-auto mb-6">
         <iframe
           title="Reviews from ClassBento"
