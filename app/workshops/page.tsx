@@ -48,16 +48,41 @@ const faqs = [
     a: "Yes. See our Private Workshops page. We can also bring a mobile workshop to a venue of your choice.",
   },
   {
+    q: "Can I cancel or reschedule?",
+    a: "Yes, up until 14 days before the session. See our Refund Policy for details.",
+  },
+  {
     q: "Can't make a date?",
     a: "Get in touch through our Contact page and let us know what suits you.",
   },
 ];
 
+const quotes = [
+  {
+    name: "Riley G.",
+    text: "This class was so amazing! The instructor was so kind and knowledgeable, and he took the time to explain every step well and taught us lots about his craft. We love our creations and can't wait to do this again someday soon.",
+  },
+  {
+    name: "Casey H.",
+    text: "Wonderful inspiring morning of learning & creating at the pressed glass flower workshop, followed by a delicious morning tea. Paul was a great teacher who showed great patience and knowledge. Highly recommend.",
+  },
+  {
+    name: "Audrey H.",
+    text: "I've done a number of workshops with Paul and enjoyed every one of them. I learned different skills at each, and am loving my new glass hobby. Paul is a patient teacher and workshops have a warm friendly vibe.",
+  },
+];
+
 const online = [
   {
-    title: "Online Workshop Box",
+    title: "Heart Workshop Box",
     text: "A recorded video class, with the chance to ask us questions, plus a kit posted to you. It has the glass, tools and materials to make a stained glass heart at home. Free shipping within Australia.",
     href: "https://classbento.com.au/w/m3n8",
+    cta: "View on ClassBento",
+  },
+  {
+    title: "Stemmed Flower Workshop Box",
+    text: "The same style of online class, with a kit posted to you, to make your own stained glass stemmed flowers at home.",
+    href: "https://classbento.com.au/stained-glass-stemmed-flower-workshop",
     cta: "View on ClassBento",
   },
   {
@@ -116,7 +141,7 @@ export default function Workshops() {
       <p className="mb-10 max-w-xl mx-auto text-gray-700">
         Can&apos;t get to a class? Create at home with an online workshop box or a tutorial video.
       </p>
-      <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-20 text-left">
+      <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto mb-20 text-left">
         {online.map((item) => (
           <div key={item.title} className="bg-white rounded-xl p-8 shadow-sm">
             <h3 className="text-2xl font-serif mb-3">{item.title}</h3>
@@ -130,6 +155,41 @@ export default function Workshops() {
           </div>
         ))}
       </div>
+
+      <h2 className="text-3xl font-serif mb-4">Give The Gift Of Glass</h2>
+      <p className="mb-8 max-w-xl mx-auto text-gray-700">
+        Gift cards can be used on any of our workshops.
+      </p>
+      <div className="max-w-3xl mx-auto mb-20">
+        <iframe
+          title="Gift cards"
+          allow="payment *"
+          src="https://classbento.com.au/9qcw2228p4au-gift-widget?open_in_new=1"
+          style={{ width: "100%", height: "700px", border: "none" }}
+        />
+      </div>
+
+      <h2 className="text-3xl font-serif mb-4">What Guests Say</h2>
+      <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto mb-10 text-left">
+        {quotes.map((q) => (
+          <blockquote key={q.name} className="bg-white rounded-xl p-6 shadow-sm text-gray-700 italic leading-relaxed">
+            &ldquo;{q.text}&rdquo;
+            <footer className="mt-3 not-italic text-sm">{q.name}, Google review</footer>
+          </blockquote>
+        ))}
+      </div>
+      <div className="max-w-4xl mx-auto mb-6">
+        <iframe
+          title="Reviews from ClassBento"
+          src="https://classbento.com.au/9qcw2228p4au-review-widget?succinct=1&only_5_star=0"
+          style={{ width: "100%", height: "750px", border: "none" }}
+        />
+      </div>
+      <p className="mb-20">
+        <a href="https://classbento.com.au/luminous-by-nature#reviews" target="_blank" rel="noopener noreferrer" className="underline">
+          Read all reviews on ClassBento
+        </a>
+      </p>
 
       <h2 className="text-3xl font-serif mb-10">Questions</h2>
       <div className="max-w-3xl mx-auto mb-20 text-left space-y-6">
