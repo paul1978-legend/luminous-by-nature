@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/navbar";
+import Footer from "./components/footer";
 import NewsletterPopup from "./components/NewsletterPopup";
 import Script from "next/script";
 
@@ -57,6 +58,8 @@ export default function RootLayout({
         <Navbar />
 
         {children}
+
+        <Footer />
 
         <NewsletterPopup />
 
