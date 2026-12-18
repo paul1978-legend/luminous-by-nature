@@ -17,12 +17,7 @@ const OCCASIONS = [
   "Other",
 ];
 
-const LOCATIONS = [
-  "At my home or a venue (we come to you)",
-  "Not sure yet",
-];
-
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "sending" | "sent" | "error" | "need_venue";
 
 const inputClass =
   "w-full rounded-xl border border-[#E2D9C6] bg-white px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-[#D4A017]";
@@ -40,6 +35,14 @@ export default function PrivateEnquiryForm() {
     // Spam trap: real people never tick this hidden box.
     if (data.get("botcheck")) return;
 
+    const venue = String(data.get("venue") || "").trim();
+    const findVenue = Boolean(data.get("find_venue"));
+    if (!venue && !findVenue) {
+      setStatus("need_venue");
+      return;
+    }
+    setStatus("idle");
+
     const fields: [string, string][] = [
       ["Name", String(data.get("name") || "")],
       ["Email", String(data.get("email") || "")],
@@ -48,7 +51,8 @@ export default function PrivateEnquiryForm() {
       ["Group size", String(data.get("group_size") || "")],
       ["Preferred date", String(data.get("preferred_date") || "")],
       ["Other dates", String(data.get("other_dates") || "")],
-      ["Where", String(data.get("location") || "")],
+      ["Venue suggestion", venue],
+      ["Please find a venue", findVenue ? "Yes" : "No"],
       ["Suburb", String(data.get("suburb") || "")],
       ["Message", String(data.get("message") || "")],
     ];
@@ -163,20 +167,28 @@ export default function PrivateEnquiryForm() {
         </div>
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-6">
-        <div>
-          <label htmlFor="location" className={labelClass}>Where would you like it? *</label>
-          <select id="location" name="location" required defaultValue="" className={inputClass}>
-            <option value="" disabled>Choose one</option>
-            {LOCATIONS.map((l) => (
-              <option key={l} value={l}>{l}</option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label htmlFor="suburb" className={labelClass}>Your suburb *</label>
-          <input id="suburb" name="suburb" required placeholder="e.g. Maroochydore" className={inputClass} />
-        </div>
+      <div>
+        <label htmlFor="venue" className={labelClass}>Venue suggestion</label>
+        <input
+          id="venue"
+          name="venue"
+          placeholder="e.g. a function room, community hall or café you like"
+          className={inputClass}
+        />
+        <label className="flex items-center gap-3 mt-3 text-sm text-gray-700">
+          <input type="checkbox" name="find_venue" className="h-4 w-4 accent-[#D4A017]" />
+          Not sure yet, please find a venue for us
+        </label>
+        {status === "need_venue" && (
+          <p className="text-sm text-red-700 mt-2">
+            Please type a venue suggestion, or tick the box and we&apos;ll find one.
+          </p>
+        )}
+      </div>
+
+      <div>
+        <label htmlFor="suburb" className={labelClass}>Your suburb *</label>
+        <input id="suburb" name="suburb" required placeholder="e.g. Maroochydore" className={inputClass} />
       </div>
 
       <div>
