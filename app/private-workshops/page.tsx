@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import PrivateEnquiryForm from "../components/PrivateEnquiryForm";
 
 export const metadata = {
   title: "Private Stained Glass Workshops | Luminous By Nature",
@@ -114,12 +114,19 @@ export default function PrivateWorkshops() {
 
       </div>
 
-      {/* CTA */}
-      <div className="max-w-xl mx-auto">
+      {/* ENQUIRY FORM */}
+      <div id="enquire" className="scroll-mt-24">
 
-        <Link href="/contact" className="btn-primary">
+        <h2 className="text-2xl font-serif mb-4">
           Enquire About a Private Workshop
-        </Link>
+        </h2>
+
+        <p className="mb-10 max-w-xl mx-auto text-gray-700">
+          Tell us a little about your group and we&apos;ll get back to you
+          to plan the details.
+        </p>
+
+        <PrivateEnquiryForm />
 
       </div>
 

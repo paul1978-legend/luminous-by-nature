@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export const metadata = {
   title: "Contact | Luminous By Nature",
   description:
@@ -42,6 +44,12 @@ export default function Contact() {
           ABN: 11 893 978 849
         </p>
 
+      </div>
+
+      <div className="mt-10">
+        <Link href="/private-workshops#enquire" className="btn-primary">
+          Enquire About a Private Workshop
+        </Link>
       </div>
 
 
